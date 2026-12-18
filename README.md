@@ -2,11 +2,26 @@
 
 给 Windows 版 ChatGPT 和 Codex 桌面端加上一列提问导航圆点。鼠标移到圆点上就能预览当时的问题，点击后，原对话会滚动到那条提问。适合在长对话里回看前面的回答，尤其是只记得大概位置、想不起关键词的时候。
 
-**[下载 Windows 版](https://github.com/ninabaha/PromptRail/releases/latest) · [查看源码](PromptRail.cs) · [反馈问题](https://github.com/ninabaha/PromptRail/issues)**
+**[下载源码 ZIP](https://github.com/ninabaha/PromptRail/archive/refs/heads/main.zip) · [查看源码](PromptRail.cs) · [反馈问题](https://github.com/ninabaha/PromptRail/issues)**
+
+## 从源码构建
+
+PromptRail 仅以源码形式发布。构建需要 64 位 Windows、.NET Framework 4.x 编译器和 Windows UI Automation 程序集。
+
+下载并解压源码 ZIP，打开包含 [build.cmd](build.cmd) 的文件夹。双击 `build.cmd`，编译成功后打开 `bin` 文件夹，双击 `PromptRail.exe`。
+
+也可以在该文件夹打开 PowerShell，依次运行以下命令。
+
+```powershell
+.\build.cmd
+.\bin\PromptRail.exe
+```
+
+构建脚本使用系统自带的 `csc.exe` 编译 [PromptRail.cs](PromptRail.cs)，无需下载第三方依赖。
 
 ## 开始使用
 
-1. 从发布页的 **Assets** 下载 `PromptRail.exe`，双击运行。程序是便携式的，启动后会在系统托盘显示信息图标。
+1. 启动本地编译的程序后，系统托盘会显示信息图标。
 2. 切回 ChatGPT 或 Codex 桌面端，打开一段包含文字提问的对话。导航栏会出现在对话区右侧。
 3. 悬停查看摘要、序号和客户端提供的时间。点击圆点，让提问靠近阅读区域顶部。
 4. 如果只看到最近几条提问，右键圆点栏，选择 **扫描整段对话（自动滚动）**。等扫描结束再继续阅读，程序会尝试恢复原来的滚动位置。
@@ -19,7 +34,7 @@
 | 右键 → 重新读取当前区域 | 清空当前索引并重新识别可见区域附近的提问 |
 | 右键圆点栏或托盘图标 → 退出提问导航 | 关闭程序 |
 
-更新前先退出正在运行的版本，再替换可执行文件。移除时退出程序并删除文件即可。
+更新时先退出程序，下载最新源码并重新构建。移除时退出程序并删除文件即可。
 
 ## 工作方式与隐私
 
@@ -40,20 +55,5 @@ PromptRail 是独立的 Windows 桌面工具，使用 Windows UI Automation 读�
 桌面端会按需加载消息。自动扫描只能收集客户端在滚动过程中提供的内容，特别长的回答、折叠内容和纯附件提问可能影响识别。切换窗口会清空索引。调整窗口宽度或等待回答生成完毕后，可重新扫描整段对话。
 
 反馈时请附上 Windows 版本、客户端版本、使用模式和复现步骤。截图请先遮盖私人对话和账号信息。
-
-## 从源码构建
-
-需要系统提供的 64 位 .NET Framework 4.x 编译器和 Windows UI Automation 程序集。在仓库根目录打开 PowerShell，执行
-
-```powershell
-.\build.cmd
-.\bin\PromptRail.exe
-```
-
-构建脚本使用系统自带的 `csc.exe` 编译 [PromptRail.cs](PromptRail.cs)，无需下载第三方依赖。发布页提供可执行文件的 SHA-256 校验值。要检查下载文件，在下载目录执行
-
-```powershell
-Get-FileHash .\PromptRail.exe -Algorithm SHA256
-```
 
 PromptRail 是独立开发的社区工具，与 OpenAI 无隶属关系。
